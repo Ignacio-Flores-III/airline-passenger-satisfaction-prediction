@@ -96,3 +96,22 @@ airline-passenger-satisfaction-prediction/
 ![Monte Carlo ROI Distribution](assets/monte_carlo_roi.png)
 
 ---
+
+---
+
+## Production Extensions (FastAPI, Docker & MLOps)
+
+### 1. FastAPI Real-Time Scoring Service (`api/main.py`)
+* **Start server:** `uvicorn api.main:app --reload --port 8000`
+* **Swagger UI:** `http://127.0.0.1:8000/docs`
+* **Endpoints:** `GET /health` and `POST /predict` (validates 22 passenger touchpoint fields, returning HTTP `422` on invalid input, and outputs `predicted_satisfaction`, `dissatisfaction_risk`, and `recommended_action`).
+* **Automated API tests:** `pytest tests/test_api.py`
+
+### 2. Docker Containerization (`Dockerfile`)
+* **Build image:** `docker build -t airline-satisfaction-api .`
+* **Run container:** `docker run -d -p 8000:8000 --name airline-api airline-satisfaction-api`
+* **Verify health:** `curl http://127.0.0.1:8000/health`
+
+### 3. MLOps Data Drift Governance (`src/monitor_drift.py`)
+* **Run PSI drift audit:** `python src/monitor_drift.py`
+* **Thresholds:** `PSI < 0.10` (stable), `0.10 <= PSI <= 0.25` (monitor), `PSI > 0.25` (trigger retraining).
