@@ -11,56 +11,56 @@ from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
 os.makedirs("reports", exist_ok=True)
 
 SLIDES = [
-    ("1. The Capital Allocation Dilemma", "Where should we test fleet upgrade dollars to reduce dissatisfaction risk?", [
+    ("1. The Capital Allocation Dilemma", "Where should we test fleet upgrade dollars to reduce passenger dissatisfaction?", [
         ("The Budget Choice", "Physical cabin seat overhauls cost $25M–$50M fleet-wide, while high-speed Wi-Fi and mobile boarding upgrades cost $6M–$8M."),
         ("Scenario Revenue Benchmark", "Using BTS industry averages ($450 round-trip fare across 4 annual trips), illustrative repeat flyer value is modeled at ~$1,800/year."),
-        ("Dissatisfaction Segment", "In our 20,781-passenger holdout cohort, 11,403 flyers fall into neutral/dissatisfied segments (~$20.5M modeled annual exposure)."),
-        ("The Core Question", "Is stated passenger dissatisfaction most strongly associated with seat padding, or with digital and operational friction?")
+        ("Dissatisfaction Segment", "In our 20,781-passenger test group, 11,403 flyers reported neutral or dissatisfied experiences (~$20.5M modeled annual exposure)."),
+        ("The Core Question", "Is stated passenger dissatisfaction most strongly tied to seat padding, or to digital and operational friction?")
     ], None),
-    ("2. What Customer Information We Examined", "Combining structured post-flight survey ratings with unprompted passenger reviews", [
-        ("124,685 Flight Surveys", "Analyzed stated passenger satisfaction across 23 journey touchpoints—from online booking and gate boarding to Wi-Fi, seat comfort, and arrival delays."),
-        ("Unprompted Customer Reviews", "Examined written public airline reviews via TF-IDF NLP to verify what flyers complain about outside structured survey scales."),
-        ("Observed vs. Modeled Split", "Separated directly observed survey satisfaction and model accuracy from external economic retention assumptions.")
+    ("2. What Customer Information We Examined", "Combining post-flight survey ratings with unprompted public airline reviews", [
+        ("124,685 Flight Surveys", "Analyzed passenger satisfaction across 23 journey touchpoints—from online booking and gate boarding to Wi-Fi, seat comfort, and delays."),
+        ("Unprompted Customer Reviews", "Examined written public airline reviews to verify what flyers complain about in their own words outside survey scales."),
+        ("Observed vs. Modeled Split", "Separated directly measured survey satisfaction from external financial retention assumptions.")
     ], "assets/target_distribution_by_class.png"),
-    ("3. Model Selection & Out-of-Sample Benchmark", "Unified Random Forest outperforms linear baselines by +8.8% holdout accuracy", [
-        ("96.34% Holdout Accuracy", "Unified ColumnTransformer + Random Forest achieves 0.9939 ROC-AUC and 0.9576 F1 on 20,781 unseen records."),
-        ("Non-Linear Interactions", "Captures conditional thresholds where combined arrival delays and low Wi-Fi scores sharply elevate dissatisfaction risk."),
-        ("Verified Confusion Matrix", "Balanced precision and recall minimize false-positive recovery offers while catching high-risk flyers.")
+    ("3. Predictive Risk Scoring Performance", "Our scoring tool identifies dissatisfied passengers with 96.3% out-of-sample accuracy", [
+        ("96.3% Out-of-Sample Accuracy", "Outperforms simpler trend baselines by +8.8% on 20,781 unseen passenger records while maintaining near-perfect separation."),
+        ("Non-Linear Interactions", "Captures tipping points where combined arrival delays and poor Wi-Fi sharply elevate dissatisfaction risk."),
+        ("Operational Efficiency", "Balanced accuracy minimizes wasted recovery vouchers while catching high-risk flyers.")
     ], "assets/course_models_benchmark.png"),
-    ("4. Diagnostic Error & Delay Threshold Analysis", "Confusion matrix precision and arrival delay tipping points", [
-        ("High Holdout Precision", "Confusion matrix confirms balanced classification performance across both satisfied and dissatisfied cohorts."),
-        ("Operational Delay Friction", "Satisfaction drops sharply once arrival delays exceed 15–20 minutes, compounding digital friction."),
-        ("Actionable Trigger", "Combining operational delay logs with digital touchpoint scores enables automated, real-time recovery.")
+    ("4. Diagnostic Error & Delay Threshold Analysis", "Balanced error rates and the 15–20 minute arrival delay tipping point", [
+        ("Balanced Prediction Reliability", "Error diagnostics confirm consistent accuracy across both satisfied and dissatisfied passenger groups."),
+        ("15–20 Minute Delay Tipping Point", "Satisfaction drops sharply once arrival delays exceed 15–20 minutes, compounding digital friction."),
+        ("Proactive Recovery Trigger", "Combining delay alerts with digital touchpoint scores enables automated, real-time service recovery.")
     ], "assets/confusion_matrix_heatmap.png"),
-    ("5. Key Finding: Digital Friction Dominates Predictions", "Digital touchpoints show >6x stronger predictive association with satisfaction than seat comfort", [
-        ("Digital Touchpoints Lead", "Online Boarding and Inflight Wi-Fi account for over 32% of Random Forest predictive importance."),
-        ("Low Predictive Weight on Seats", "Physical seat comfort contributes less than 5% of predictive power—suggesting a $35M seat overhaul is unlikely to lift satisfaction scores."),
-        ("Consistent Across Segments", "Digital friction dominates across both business and personal travel cohorts.")
+    ("5. Key Finding: Digital Friction Dominates", "Digital touchpoints show >6x stronger association with satisfaction than seat comfort", [
+        ("Digital Touchpoints Lead", "Online Boarding and Inflight Wi-Fi account for over 32% of predictive importance across all 23 journey factors."),
+        ("Low Weight on Physical Seats", "Physical seat comfort contributes less than 5% of predictive weight—suggesting a $35M seat overhaul is unlikely to lift satisfaction."),
+        ("Consistent Across Segments", "Digital friction leads across both business and leisure travel cohorts.")
     ], "assets/satisfaction_feature_importance.png"),
-    ("6. Explainable AI: SHAP Marginal Feature Attribution", "TreeExplainer confirms directional downward pull of digital upgrades on risk", [
-        ("Individual-Level Transparency", "SHAP values quantify exactly how much each touchpoint pushes an individual passenger toward or away from dissatisfaction."),
-        ("Top Marginal Drivers", "High Online Boarding (4–5) and Inflight Wi-Fi ratings exert the strongest downward pull on predicted dissatisfaction probability."),
-        ("Executive Auditability", "Replaces black-box scoring with transparent feature attributions in our live Streamlit simulator.")
+    ("6. Individual Driver Breakdown", "Pinpointing which touchpoint upgrades reduce risk for each passenger", [
+        ("Individual-Level Transparency", "Driver attribution quantifies exactly how much each touchpoint pushes an individual flyer toward or away from dissatisfaction."),
+        ("Strongest Risk Reducers", "Moving Online Boarding and Inflight Wi-Fi from poor (1–2) to strong (4–5) creates the largest drop in dissatisfaction risk."),
+        ("Executive Auditability", "Replaces black-box scoring with clear, plain-language service explanations inside our live simulator.")
     ], "assets/shap_summary.png"),
-    ("7. NLP Triangulation: Unprompted Passenger Reviews", "Spontaneous customer language independently confirms operational & digital pain points", [
-        ("Zero Survey Framing Bias", "TF-IDF + Logistic Regression trained on unprompted public airline reviews validates structured survey findings."),
-        ("Top Dissatisfaction Terms", "Operational breakdown terms ('refund', 'cancelled', 'worst', 'delay') dominate negative review predictions."),
+    ("7. Voice of the Customer: Written Reviews", "Spontaneous passenger language independently confirms operational & digital pain points", [
+        ("Zero Survey Framing Bias", "Text analysis of unprompted public airline reviews validates structured survey findings using flyers' own words."),
+        ("Top Dissatisfaction Themes", "Operational and digital breakdown words ('refund', 'cancelled', 'worst', 'delay') dominate negative reviews."),
         ("Unified Evidence Base", "Both structured ratings and free-text complaints point away from seat padding toward journey reliability.")
     ], "assets/nlp_sentiment_drivers.png"),
-    ("8. End-to-End MLOps Architecture & Drift Governance", "Production-ready artifact with automated pytest validation and PSI monitoring", [
-        ("Serialized Pipeline Artifact", "Unified preprocessing and Random Forest model packaged in artifacts/model.joblib with automated pytest verification."),
-        ("PSI Drift Thresholds", "Population Stability Index tracks feature drift: PSI < 0.10 (stable), 0.10–0.25 (monitor), > 0.25 (retrain)."),
-        ("Live Interactive Simulator", "Deployed Streamlit Capex & Satisfaction Simulator lets executives test passenger profiles and ROI scenarios.")
+    ("8. Live Product: Capex & Satisfaction Simulator", "Interactive decision tool deployed for Commercial Strategy & CX leaders", [
+        ("Passenger Friction Simulator", "Executives adjust Wi-Fi, boarding, and delay sliders to see real-time shifts in predicted dissatisfaction risk."),
+        ("Capex & ROI Scenario Planner", "Tests 1,000 budget and retention scenarios under a $6M–$8M digital upgrade budget."),
+        ("Automated Data Health Checks", "Built-in data health alerts notify teams automatically if passenger rating patterns drift over time.")
     ], "assets/data_to_action_pipeline.png"),
-    ("9. Monte Carlo Risk & Phased Pilot Recommendation", "Validate digital ROI via a 6-month hub-route A/B pilot before fleet-wide Capex rollout", [
-        ("1,000-Trial Monte Carlo CI", "Varying fare, repeat frequency, recovery save rate, and $6M–$8M Capex yields a modeled Year-1 net value 95% CI of [$-1.75M, $9.30M]."),
-        ("6-Month Hub-Route A/B Pilot", "Upgrade Wi-Fi and mobile boarding on treatment routes first, tracking actual repeat bookings via loyalty IDs."),
+    ("9. Phased Recommendation & Financial Scenarios", "Validate digital ROI via a 6-month hub-route pilot before fleet-wide Capex rollout", [
+        ("1,000-Trial Scenario Range", "Varying fare, repeat frequency, recovery save rate, and $6M–$8M Capex yields a modeled Year-1 net value 95% CI of [$-1.75M, $9.30M]."),
+        ("6-Month Hub-Route A/B Pilot", "Upgrade Wi-Fi and mobile boarding on select hub routes first, tracking actual repeat bookings via loyalty IDs."),
         ("Automated Service Recovery", "Deploy targeted recovery vouchers when predicted dissatisfaction risk exceeds 82%.")
     ], "assets/monte_carlo_roi.png"),
-    ("10. Observational Boundaries & Revision Governance", "Transparent distinction between survey correlations and longitudinal booking proof", [
-        ("Boundary — Cross-Sectional Data", "Survey records measure single-flight stated satisfaction rather than multi-year repeat ticket purchases or exact fare paid."),
-        ("Mitigation — Controlled Pilot", "The 6-month loyalty-ID A/B pilot directly measures causal retention lift prior to full fleet Capex commitment."),
-        ("Complete Revision Governance", "P1/P2 checkpoints, HTML/PDF reports, live simulator, and signed peer validation logs are archived on GitHub.")
+    ("10. Observational Boundaries & Next Steps", "Transparent distinction between survey correlations and longitudinal booking proof", [
+        ("Boundary — Single-Flight Surveys", "Survey records measure single-flight stated satisfaction rather than multi-year repeat ticket purchases or exact fare paid."),
+        ("Mitigation — Controlled Pilot", "The 6-month loyalty-ID pilot directly measures repeat-booking lift prior to full fleet Capex commitment."),
+        ("Complete Delivery Package", "Interactive web app, reproducible repository, technical report, and signed peer verification are ready for handoff.")
     ], "assets/economic_value_created.png"),
 ]
 
